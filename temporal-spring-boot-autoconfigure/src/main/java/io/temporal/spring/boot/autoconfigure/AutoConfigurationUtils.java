@@ -98,9 +98,10 @@ class AutoConfigurationUtils {
   }
 
   /**
-   * Create a comparator that can extract @Order and @Priority from beans in the given bean factory.
-   * This is needed because the default OrderComparator doesn't know about the bean factory and
-   * therefore can't look up annotations on beans.
+   * Create a comparator that can extract @Order and @Priority from beans in the given bean factory,
+   * falling back to the Ordered interface on the bean instance. This is needed because the default
+   * OrderComparator doesn't know about the bean factory and therefore can't look up annotations on
+   * beans.
    */
   private static Comparator<Object> beanFactoryAwareOrderComparator(
       ListableBeanFactory beanFactory) {
@@ -124,6 +125,11 @@ class AutoConfigurationUtils {
             if (order != null) {
               return (Ordered) order::value;
             }
+          }
+
+          // Fall back to the Ordered interface if the customizer implements it.
+          if (entry.getValue() instanceof Ordered) {
+            return (Ordered) entry.getValue();
           }
 
           // Nothing present
