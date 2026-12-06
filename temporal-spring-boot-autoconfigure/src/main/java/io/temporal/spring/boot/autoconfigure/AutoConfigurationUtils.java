@@ -26,7 +26,9 @@ class AutoConfigurationUtils {
   static DataConverter chooseDataConverter(
       List<DataConverter> dataConverters, DataConverter mainDataConverter) {
     DataConverter chosenDataConverter = null;
-    if (dataConverters.size() == 1) {
+    if (dataConverters.isEmpty()) {
+      chosenDataConverter = mainDataConverter;
+    } else if (dataConverters.size() == 1) {
       chosenDataConverter = dataConverters.get(0);
     } else if (dataConverters.size() > 1) {
       if (mainDataConverter != null) {
